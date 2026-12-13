@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="新潟県の議会で議員が外国人の受け入れについて何を言ったかを会議録の原文でまとめ、Xに出した資料画像を話題ごとに並べたサイトです。">
+<meta name="description" content="新潟県の市町村を選ぶと、議会で議員が外国人の受け入れについて何を言ったか（会議録の原文）と、Xに出した資料画像が見られるサイトです。">
 <title>新潟県の移民政策反対情報</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
@@ -69,6 +69,21 @@ h2{font-size:1.3rem;margin:0}
 .xl{font-size:.9rem;font-weight:700}
 .empty{color:var(--muted)}
 footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.step{display:grid;gap:12px}
+.step h2{display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--accent);color:#fff;font-size:.95rem;flex:none}
+:root[data-theme="dark"] .num{color:#121a1b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .num{color:#121a1b}}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tw{font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:8px;padding:14px 14px;cursor:pointer;color:var(--fg);display:grid;gap:2px;min-height:64px}
+.tw b{font-size:1.3rem;line-height:1.3}
+.tw span{font-size:.82rem;color:var(--muted)}
+.tw[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tw:focus-visible,.door:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.door{font:inherit;text-align:left;cursor:pointer}
+.door[aria-disabled="true"]{opacity:.55;cursor:default;border-top-color:var(--line)}
+.door[aria-disabled="true"] i{color:var(--muted)}
+.door[aria-pressed="true"]{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
 [hidden]{display:none!important}
 </style>
 <script data-goatcounter="https://niigata-imin-info.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -81,41 +96,23 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
     <p class="lead">新潟県の議会で、外国人の受け入れについて誰が何を言ったかを、会議録の原文でまとめています。</p>
   </header>
 
-  <!-- 最初の画面：入り口は2つ -->
-  <section id="v-home" class="big" aria-label="入り口">
-    <a class="door" href="#giin"><b>議員の発言</b><span>地域を選ぶと、議員ひとりひとりの発言と、受け入れを進める立場か慎重な立場かが分かります。</span><i>地域を選ぶ →</i></a>
-    <a class="door x" href="#x"><b>Xの投稿まとめ</b><span>これまでXに出した資料画像を、土地・宗教・給食・介護・学校などの話題ごとに並べています。</span><i>話題を選ぶ →</i></a>
+  <!-- 1. 市町村を選ぶ -->
+  <section class="step" aria-labelledby="s1">
+    <h2 id="s1"><span class="num">1</span>市町村を選ぶ</h2>
+    <div class="pick" id="towns" role="group" aria-label="市町村"></div>
+    <p class="note">資料ができた市町村から順に増やしています。</p>
   </section>
 
-  <!-- 議員の発言 -->
-  <section id="v-giin" hidden>
-    <a class="back" href="#">← 最初に戻る</a>
-    <h2>議員の発言</h2>
-    <p class="lead">地域を選んでください。</p>
-    <div class="towns">
-      <a class="town" href="minamiuonuma.html" data-goatcounter-click="town-minamiuonuma">
-        <b>南魚沼市</b>
-        <div class="counts"><span class="tag">現職21人</span><span class="tag go">多文化共生推進 9人</span><span class="tag care">慎重 1人</span><span class="tag none">発言が少ない 11人</span></div>
-        <span class="lead">元議員11人と市長・執行部の答弁、議員14人の1人ずつのまとめとXに出した画像もあります（平成23年〜令和8年の会議録）。</span>
-        <i>南魚沼市の議員を見る →</i>
-      </a>
-      <a class="town" href="nagaoka.html" data-goatcounter-click="town-nagaoka">
-        <b>長岡市</b>
-        <div class="counts"><span class="tag">現職33人</span><span class="tag go">受け入れ・支援 13人</span><span class="tag care">慎重 2人</span><span class="tag none">発言が少ない 18人</span></div>
-        <span class="lead">元議員2人と市の答弁、Xに出した議員ごとの画像もあります（令和元年〜令和8年9月議会の会議録）。</span>
-        <i>長岡市の議員を見る →</i>
-      </a>
-    </div>
-    <p class="others">ほかの地域（前の形のページです。順に同じ形にしていきます）：<br><a href="mitsuke.html">見附市</a><a href="kamo.html">加茂市</a><a href="yuzawa.html">湯沢町</a><a href="https://claude.ai/artifact/MVMu7SeonWaxMesRKzbQfj" target="_blank" rel="noopener">燕市（市議選の候補者）</a></p>
+  <!-- 2. 見たいものを選ぶ -->
+  <section class="step" id="step2" aria-labelledby="s2" hidden>
+    <h2 id="s2"><span class="num">2</span><span id="s2t">見たいものを選ぶ</span></h2>
+    <div class="big" id="doors"></div>
   </section>
 
-  <!-- Xの投稿まとめ -->
-  <section id="v-x" hidden>
-    <a class="back" href="#">← 最初に戻る</a>
-    <h2>Xの投稿まとめ</h2>
-    <p class="lead">話題を選ぶと、その話題の投稿が出ます。今は南魚沼市の分です。画像を押すと大きく見られます。</p>
-    <div class="topics" id="topics" role="group" aria-label="話題"></div>
-    <h2 id="xTitle" hidden></h2>
+  <!-- Xの過去の投稿 -->
+  <section class="step" id="v-x" hidden>
+    <h2 id="xTitle"></h2>
+    <div class="topics compact" id="topics" role="group" aria-label="話題でしぼる"></div>
     <div class="posts" id="posts"></div>
   </section>
 
@@ -125,45 +122,87 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
   </footer>
 </div>
 <script>
+// 市町村：資料がある所だけ。giin=議員の発言のページ、area=Xの投稿の地域名
+const TOWNS=[
+  {k:"minamiuonuma",n:"南魚沼市",area:"南魚沼市",giin:"minamiuonuma.html",gd:"現職21人・元議員11人と市長・執行部の答弁。議員14人の1人ずつのまとめもあります（平成23年〜令和8年の会議録）。"},
+  {k:"nagaoka",n:"長岡市",area:"長岡市",giin:"nagaoka.html",gd:"現職33人・元議員2人と市の答弁（令和元年〜令和8年9月議会の会議録）。"},
+  {k:"mitsuke",n:"見附市",area:"見附市",giin:"mitsuke.html",gd:"議員の発言記録（前の形のページです）。"},
+  {k:"kamo",n:"加茂市",area:"加茂市",giin:"kamo.html",gd:"議員の発言記録（前の形のページです）。"},
+  {k:"yuzawa",n:"湯沢町",area:"湯沢町",giin:"yuzawa.html",gd:"議員の発言記録（前の形のページです）。"},
+  {k:"tsubame",n:"燕市",area:"燕市",giin:"https://claude.ai/artifact/MVMu7SeonWaxMesRKzbQfj",ext:true,gd:"市議選の候補者の発言（別のページが開きます）。"}
+];
 const TOPICS=["土地・水源","宗教・モスク・墓地","給食","働く人・介護","学校・子ども","国際大学","お金・補助金","人口・在留資格","議会・選挙","議員ひとりずつ"];
-let POSTS=[], GIIN={};
+let POSTS=[], GIIN={}, GIIN_NAGAOKA=[];
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function safeUrl(u){try{const x=new URL(u,location.href);return /^https?:$/.test(x.protocol)?u:""}catch(e){return ""}}
 function gc(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true})}catch(e){}}
-function wa(d){const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[1]}年${+m[2]}月${+m[3]}日`:d}
-function list(topic){
-  if(topic==="議員ひとりずつ") return Object.entries(GIIN).map(([nm,g])=>({id:"giin-"+nm,date:g.date,t:`南魚沼市 ${nm}議員の発言`,area:"南魚沼市",img:g.img,x:g.x,note:"",card:"minamiuonuma.html#m-"+encodeURIComponent(nm)})).sort((a,b)=>b.date.localeCompare(a.date));
-  return POSTS.filter(p=>!topic||p.topics.includes(topic));
+function wa(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[1]}年${+m[2]}月${+m[3]}日`:""}
+// その地域のXの投稿（town=null なら全地域）
+function giinPosts(area){
+  const a=[];
+  if(!area||area==="南魚沼市")Object.entries(GIIN).forEach(([nm,g])=>a.push({id:"giin-"+nm,date:g.date,t:`南魚沼市 ${nm}議員の発言`,area:"南魚沼市",img:g.img,x:g.x,card:"minamiuonuma.html#m-"+encodeURIComponent(nm),topics:["議員ひとりずつ"]}));
+  if(!area||area==="長岡市")GIIN_NAGAOKA.forEach(g=>a.push({id:"giin-ng-"+g.names[0],date:g.date||"",t:`長岡市 ${g.names.join("・")}議員の発言`,area:"長岡市",img:g.img,x:g.x||"",card:"nagaoka.html#m-"+encodeURIComponent(g.names[0]),topics:["議員ひとりずつ"]}));
+  return a;
 }
-function renderTopics(cur){
-  const box=document.getElementById("topics");box.textContent="";box.classList.toggle("compact",!!cur);
-  TOPICS.forEach(t=>{const n=list(t).length;if(!n)return;
-    const b=document.createElement("button");b.className="topic";b.setAttribute("aria-pressed",String(t===cur));
-    b.innerHTML=`<b>${esc(t)}</b><span>${n}件</span>`;b.onclick=()=>{location.hash="x-"+encodeURIComponent(t)};box.appendChild(b)});
+function list(area,topic){
+  const all=POSTS.filter(p=>!area||p.area===area).concat(giinPosts(area));
+  return all.filter(p=>!topic||p.topics.includes(topic)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
-function renderPosts(topic){
-  const h=document.getElementById("xTitle"),box=document.getElementById("posts");box.textContent="";
-  if(!topic){h.hidden=true;return}
-  h.hidden=false;h.textContent=topic;
-  const ps=list(topic);
-  if(!ps.length){box.innerHTML='<p class="empty">この話題の投稿はまだありません。</p>';return}
-  ps.forEach(p=>{const d=document.createElement("article");d.className="post";
-    const x=safeUrl(p.x);
-    d.innerHTML=`<h3>${esc(p.t)}</h3><div class="meta"><span>${esc(wa(p.date))}に投稿</span><span>${esc(p.area)}</span></div>`
+function renderTowns(cur){
+  const box=document.getElementById("towns");box.textContent="";
+  TOWNS.forEach(t=>{const n=list(t.area).length;
+    const b=document.createElement("button");b.className="tw";b.setAttribute("aria-pressed",String(cur&&cur.k===t.k));
+    b.innerHTML=`<b>${esc(t.n)}</b><span>議員の発言<br>${n?`Xの投稿 ${n}件`:"Xの投稿は準備中"}</span>`;
+    b.onclick=()=>{location.hash=t.k};box.appendChild(b)});
+}
+function renderDoors(t,showX){
+  const s=document.getElementById("step2");s.hidden=!t;if(!t)return;
+  document.getElementById("s2t").textContent=`${t.n}の何を見ますか`;
+  const n=list(t.area).length,box=document.getElementById("doors");
+  box.innerHTML=`<a class="door" href="${esc(t.giin)}"${t.ext?' target="_blank" rel="noopener"':""} data-goatcounter-click="giin-${esc(t.k)}"><b>議員の発言</b><span>${esc(t.gd)}</span><i>${esc(t.n)}の議員を見る →</i></a>`
+   +(n?`<a class="door x" href="#${esc(t.k)}/x" aria-pressed="${showX}"><b>Xの過去の投稿</b><span>これまでXに出した${esc(t.n)}の資料画像（${n}件）を、新しい順に並べています。</span><i>投稿を見る →</i></a>`
+      :`<div class="door x" aria-disabled="true"><b>Xの過去の投稿</b><span>${esc(t.n)}の投稿はまだこのサイトに載せていません。</span><i>準備中</i></div>`);
+}
+function renderX(t,topic){
+  const sec=document.getElementById("v-x"),area=t?t.area:null;
+  const ps=list(area);
+  if(t===undefined||!ps.length&&t){sec.hidden=true;return}
+  sec.hidden=false;
+  const base=(t?t.k:"all")+"/x";
+  document.getElementById("xTitle").textContent=(t?t.n+"　":"")+"Xの過去の投稿"+(topic?"｜"+topic:"");
+  const tb=document.getElementById("topics");tb.textContent="";
+  const ts=TOPICS.filter(x=>list(area,x).length);
+  if(ts.length>1){[null].concat(ts).forEach(x=>{const b=document.createElement("button");b.className="topic";b.setAttribute("aria-pressed",String(x===topic));
+    b.innerHTML=`<b>${esc(x||"すべて")}</b><span>${list(area,x).length}件</span>`;b.onclick=()=>{location.hash=base+(x?"/"+encodeURIComponent(x):"")};tb.appendChild(b)})}
+  const box=document.getElementById("posts");box.textContent="";
+  const rows=list(area,topic);
+  if(!rows.length){box.innerHTML='<p class="empty">この話題の投稿はまだありません。</p>';return}
+  rows.forEach(p=>{const d=document.createElement("article");d.className="post";const x=safeUrl(p.x);
+    d.innerHTML=`<h3>${esc(p.t)}</h3><div class="meta">${p.date?`<span>${esc(wa(p.date))}に投稿</span>`:""}<span>${esc(p.area)}</span></div>`
       +(p.img&&p.img.length?`<div class="imgs">${p.img.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(p.t)}（${i+1}枚目）" loading="lazy"></a>`).join("")}</div>`:"")
       +(p.note?`<p class="note">${esc(p.note)}</p>`:"")
       +`<div class="meta">${x?`<a class="xl" href="${esc(x)}" target="_blank" rel="noopener" data-goatcounter-click="x-${esc(p.id)}">Xの投稿を見る</a>`:`<span>Xの投稿へのリンクは準備中</span>`}${p.card?`<a class="xl" href="${esc(p.card)}">この議員の発言を見る</a>`:""}</div>`;
     box.appendChild(d)});
 }
 function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  const v=h==="giin"?"giin":(h==="x"||h.startsWith("x-"))?"x":"home";
-  ["home","giin","x"].forEach(k=>document.getElementById("v-"+k).hidden=k!==v);
-  if(v==="x"){const t=h.startsWith("x-")?h.slice(2):null;renderTopics(t);renderPosts(t);if(t){gc("topic-"+t,t);document.getElementById("v-x").scrollIntoView()}}
-  if(v!=="home")gc("view-"+v,v);
+  let h=decodeURIComponent(location.hash.slice(1));
+  // 前の形のリンク（#giin・#x・#x-話題）もそのまま開けるように
+  if(h==="giin")h="";
+  if(h==="x")h="all/x"; else if(h.startsWith("x-"))h="all/x/"+h.slice(2);
+  const [k,v,topic]=h.split("/");
+  const t=TOWNS.find(x=>x.k===k)||null;
+  const showX=v==="x"&&(t||k==="all");
+  renderTowns(t);renderDoors(t,!!showX);
+  renderX(showX?t:undefined,showX?(topic||null):null);
+  if(t)gc("town-"+t.k,t.n);
+  if(showX){gc("x-"+(t?t.k:"all")+(topic?"-"+topic:""),"X "+(t?t.n:"all"));document.getElementById("v-x").scrollIntoView({block:"start"})}
+  else if(t)document.getElementById("step2").scrollIntoView({block:"nearest",behavior:"smooth"});
 }
-Promise.all([fetch("data/posts.json").then(r=>r.ok?r.json():[]).catch(()=>[]),fetch("data/giin_img.json").then(r=>r.ok?r.json():{}).catch(()=>({}))])
-  .then(([p,g])=>{POSTS=p;GIIN=g;route()});
+Promise.all([
+  fetch("data/posts.json").then(r=>r.ok?r.json():[]).catch(()=>[]),
+  fetch("data/giin_img.json").then(r=>r.ok?r.json():{}).catch(()=>({})),
+  fetch("data/giin_img_nagaoka.json").then(r=>r.ok?r.json():[]).catch(()=>[])
+]).then(([p,g,n])=>{POSTS=p;GIIN=g;GIIN_NAGAOKA=n;route()});
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
