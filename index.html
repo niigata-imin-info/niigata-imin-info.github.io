@@ -144,12 +144,19 @@ button.door{font:inherit;text-align:left;cursor:pointer}
 <script>
 // 市町村：資料がある所だけ。giin=議員の発言のページ、area=Xの投稿の地域名
 const TOWNS=[
+  {k:"niigata-ken",n:"新潟県",area:"新潟県",gd:""},
   {k:"minamiuonuma",n:"南魚沼市",area:"南魚沼市",giin:"minamiuonuma.html",gd:"現職21人・元議員11人と市長・執行部の答弁。議員14人の1人ずつのまとめもあります（平成23年〜令和8年の会議録）。"},
   {k:"nagaoka",n:"長岡市",area:"長岡市",giin:"nagaoka.html",gd:"現職33人・元議員2人と市の答弁（令和元年〜令和8年9月議会の会議録）。"},
   {k:"mitsuke",n:"見附市",area:"見附市",giin:"mitsuke.html",gd:"議員の発言記録（前の形のページです）。"},
   {k:"kamo",n:"加茂市",area:"加茂市",giin:"kamo.html",gd:"議員の発言記録（前の形のページです）。"},
   {k:"yuzawa",n:"湯沢町",area:"湯沢町",giin:"yuzawa.html",gd:"議員の発言記録（前の形のページです）。"},
-  {k:"tsubame",n:"燕市",area:"燕市",giin:"https://claude.ai/artifact/MVMu7SeonWaxMesRKzbQfj",ext:true,gd:"市議選の候補者の発言（別のページが開きます）。"}
+  {k:"tsubame",n:"燕市",area:"燕市",giin:"https://claude.ai/artifact/MVMu7SeonWaxMesRKzbQfj",ext:true,gd:"市議選の候補者の発言（別のページが開きます）。"},
+  {k:"joetsu",n:"上越市",area:"上越市"},
+  {k:"sanjo",n:"三条市",area:"三条市"},
+  {k:"niigata-shi",n:"新潟市",area:"新潟市"},
+  {k:"itoigawa",n:"糸魚川市",area:"糸魚川市"},
+  {k:"seiro",n:"聖籠町",area:"聖籠町"},
+  {k:"kengai",n:"県外",area:"県外",xonly:true}
 ];
 const TOPICS=["土地・水源","宗教・モスク・墓地","給食","働く人・介護","学校・子ども","国際大学","お金・補助金","人口・在留資格","議会・選挙","議員ひとりずつ"];
 let POSTS=[], GIIN={}, GIIN_NAGAOKA=[];
@@ -165,21 +172,21 @@ function giinPosts(area){
   return a;
 }
 function list(area,topic){
-  const all=POSTS.filter(p=>!area||p.area===area).concat(giinPosts(area));
+  const all=POSTS.filter(p=>!p.hide&&(!area||p.area===area)).concat(giinPosts(area));
   return all.filter(p=>!topic||p.topics.includes(topic)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
 function renderTowns(cur){
   const box=document.getElementById("towns");box.textContent="";
-  TOWNS.forEach(t=>{const n=list(t.area).length;
+  TOWNS.forEach(t=>{const n=list(t.area).length;if(!t.giin&&!n)return;
     const b=document.createElement("button");b.className="tw";b.setAttribute("aria-pressed",String(cur&&cur.k===t.k));
-    b.innerHTML=`<b>${esc(t.n)}</b><span>議員の発言<br>${n?`Xの投稿 ${n}件`:"Xの投稿は準備中"}</span>`;
+    b.innerHTML=`<b>${esc(t.n)}</b><span>${t.xonly?"":`議員の発言${t.giin?"":"は準備中"}<br>`}${n?`Xの投稿 ${n}件`:"Xの投稿は準備中"}</span>`;
     b.onclick=()=>{location.hash=t.k};box.appendChild(b)});
 }
 function renderDoors(t,showX){
   const s=document.getElementById("step2");s.hidden=!t;if(!t)return;
   document.getElementById("s2t").textContent=`${t.n}の何を見ますか`;
   const n=list(t.area).length,box=document.getElementById("doors");
-  box.innerHTML=`<a class="door" href="${esc(t.giin)}"${t.ext?' target="_blank" rel="noopener"':""} data-goatcounter-click="giin-${esc(t.k)}"><b>議員の発言</b><span>${esc(t.gd)}</span><i>${esc(t.n)}の議員を見る →</i></a>`
+  box.innerHTML=(t.xonly?"":t.giin?`<a class="door" href="${esc(t.giin)}"${t.ext?' target="_blank" rel="noopener"':""} data-goatcounter-click="giin-${esc(t.k)}"><b>議員の発言</b><span>${esc(t.gd)}</span><i>${esc(t.n)}の議員を見る →</i></a>`:`<div class="door" aria-disabled="true"><b>議員の発言</b><span>${esc(t.n)}の議員の発言は、まだこのサイトにまとめていません。</span><i>準備中</i></div>`)
    +(n?`<a class="door x" href="#${esc(t.k)}/x" aria-pressed="${showX}"><b>Xの過去の投稿</b><span>これまでXに出した${esc(t.n)}の資料画像（${n}件）を、新しい順に並べています。</span><i>投稿を見る →</i></a>`
       :`<div class="door x" aria-disabled="true"><b>Xの過去の投稿</b><span>${esc(t.n)}の投稿はまだこのサイトに載せていません。</span><i>準備中</i></div>`);
 }
