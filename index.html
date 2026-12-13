@@ -84,8 +84,19 @@ button.door{font:inherit;text-align:left;cursor:pointer}
 .door[aria-disabled="true"]{opacity:.55;cursor:default;border-top-color:var(--line)}
 .door[aria-disabled="true"] i{color:var(--muted)}
 .door[aria-pressed="true"]{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+.toplinks{display:flex;justify-content:flex-end}
+.mylink{font-weight:700;font-size:.95rem;color:#8a6d1f;text-decoration:none;border:1.5px solid #b8860b;border-radius:999px;padding:6px 14px}
+@media (prefers-color-scheme: dark){.mylink{color:#e0c070;border-color:#e0c070}}
+.post .bmrow{display:flex}
+.my{display:grid;gap:10px}
+.myi{background:var(--surface);border:1px solid var(--line);border-left:6px solid #b8860b;border-radius:8px;padding:12px 14px;display:grid;gap:6px}
+.myi a.t{font-size:1.1rem;font-weight:700;color:var(--fg);text-decoration:none;line-height:1.45}
+.myi .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.myi img{width:72px;height:auto;border:1px solid var(--line);border-radius:4px}
+.rm{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
 [hidden]{display:none!important}
 </style>
+<script src="bm.js"></script>
 <script data-goatcounter="https://niigata-imin-info.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -94,10 +105,19 @@ button.door{font:inherit;text-align:left;cursor:pointer}
     <span class="draft">準備中のページです</span>
     <h1><a href="#">新潟県の移民政策反対情報</a></h1>
     <p class="lead">新潟県の議会で、外国人の受け入れについて誰が何を言ったかを、会議録の原文でまとめています。</p>
+    <div class="toplinks"><a class="mylink" id="mylink" href="#mylist">★ マイリスト</a></div>
   </header>
 
+  <!-- マイリスト -->
+  <section class="step" id="v-my" hidden>
+    <a class="back" href="#">← 最初に戻る</a>
+    <h2>★ マイリスト</h2>
+    <p class="note">☆を押して入れた投稿・議員がここに並びます。この端末のこのブラウザの中だけに保存されます（ほかの人には見えません。別のスマホやブラウザには出ません）。</p>
+    <div class="my" id="mylist"></div>
+  </section>
+
   <!-- 1. 市町村を選ぶ -->
-  <section class="step" aria-labelledby="s1">
+  <section class="step" id="v-s1" aria-labelledby="s1">
     <h2 id="s1"><span class="num">1</span>市町村を選ぶ</h2>
     <div class="pick" id="towns" role="group" aria-label="市町村"></div>
     <p class="note">資料ができた市町村から順に増やしています。</p>
@@ -182,13 +202,33 @@ function renderX(t,topic){
       +(p.img&&p.img.length?`<div class="imgs">${p.img.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(p.t)}（${i+1}枚目）" loading="lazy"></a>`).join("")}</div>`:"")
       +(p.note?`<p class="note">${esc(p.note)}</p>`:"")
       +`<div class="meta">${x?`<a class="xl" href="${esc(x)}" target="_blank" rel="noopener" data-goatcounter-click="x-${esc(p.id)}">Xの投稿を見る</a>`:`<span>Xの投稿へのリンクは準備中</span>`}${p.card?`<a class="xl" href="${esc(p.card)}">この議員の発言を見る</a>`:""}</div>`;
-    box.appendChild(d)});
+    const row=document.createElement("div");row.className="bmrow";
+    row.appendChild(BM.button({id:"x:"+p.id,t:p.t,url:"index.html#"+(TOWNS.find(z=>z.area===p.area)||{k:"all"}).k+"/x",x:p.x||"",area:p.area,kind:"Xの投稿",img:(p.img||[])[0]||""}));
+    d.appendChild(row);box.appendChild(d)});
 }
+function renderMy(){
+  const box=document.getElementById("mylist");box.textContent="";
+  const a=BM.list();
+  document.getElementById("mylink").textContent="★ マイリスト（"+a.length+"）";
+  if(!a.length){box.innerHTML='<p class="empty">まだ何も入っていません。Xの投稿や議員の発言の「☆ マイリストに入れる」を押すと、ここに入ります。</p>';return}
+  a.forEach(it=>{const d=document.createElement("div");d.className="myi";
+    const x=safeUrl(it.x);
+    d.innerHTML=`<a class="t" href="${esc(it.url)}">${esc(it.t)}</a>`
+      +`<div class="meta"><span>${esc(it.kind)}</span><span>${esc(it.area)}</span><span>${esc(wa(it.added))}に保存</span></div>`
+      +(it.note?`<p class="note">${esc(it.note)}</p>`:"")
+      +`<div class="row">${it.img?`<a href="${esc(it.img)}" target="_blank" rel="noopener"><img src="${esc(it.img)}" alt="" loading="lazy"></a>`:""}<a class="xl" href="${esc(it.url)}">開く</a>${x?`<a class="xl" href="${esc(x)}" target="_blank" rel="noopener">Xで見る</a>`:""}</div>`;
+    const rm=document.createElement("button");rm.className="rm";rm.textContent="マイリストから外す";rm.onclick=()=>BM.remove(it.id);
+    d.querySelector(".row").appendChild(rm);box.appendChild(d)});
+}
+BM.onChange(()=>{renderMy()});
 function route(){
   let h=decodeURIComponent(location.hash.slice(1));
   // 前の形のリンク（#giin・#x・#x-話題）もそのまま開けるように
   if(h==="giin")h="";
   if(h==="x")h="all/x"; else if(h.startsWith("x-"))h="all/x/"+h.slice(2);
+  const my=h==="mylist";
+  document.getElementById("v-my").hidden=!my;document.getElementById("v-s1").hidden=my;renderMy();
+  if(my){document.getElementById("step2").hidden=true;document.getElementById("v-x").hidden=true;gc("view-mylist","mylist");window.scrollTo(0,0);return}
   const [k,v,topic]=h.split("/");
   const t=TOWNS.find(x=>x.k===k)||null;
   const showX=v==="x"&&(t||k==="all");
