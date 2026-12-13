@@ -164,5 +164,409 @@
 ],
 "note": "",
 "x": ""
+},
+{
+"id": "ken-kaigo-yosan",
+"date": "2026-10-24",
+"t": "新潟県 介護人材の予算",
+"area": "新潟県",
+"topics": [
+"働く人・介護",
+"お金・補助金"
+],
+"img": [
+"images/x/ken-kaigo-yosan/1.png",
+"images/x/ken-kaigo-yosan/2.png",
+"images/x/ken-kaigo-yosan/3.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ken-india-chian",
+"date": "2026-11-01",
+"t": "インドの治安（新潟県がインドから介護人材を受け入れる件）",
+"area": "新潟県",
+"topics": [
+"働く人・介護"
+],
+"img": [
+"images/x/ken-india-chian/1.png",
+"images/x/ken-india-chian/2.png",
+"images/x/ken-india-chian/3.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ken-kaigo-shien",
+"date": "2026-11-09",
+"t": "新潟県 外国人介護人材の支援",
+"area": "新潟県",
+"topics": [
+"働く人・介護",
+"お金・補助金"
+],
+"img": [
+"images/x/ken-kaigo-shien/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ken-kaigo-yosan2",
+"date": "2026-11-10",
+"t": "新潟県 介護の予算（修学資金・介護テクノロジー・留学生の奨学金）",
+"area": "新潟県",
+"topics": [
+"働く人・介護",
+"お金・補助金"
+],
+"img": [
+"images/x/ken-kaigo-yosan2/1.png",
+"images/x/ken-kaigo-yosan2/2.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ken-kaigo-kaigi",
+"date": "2026-11-20",
+"t": "新潟県 介護人材確保対策会議",
+"area": "新潟県",
+"topics": [
+"働く人・介護"
+],
+"img": [
+"images/x/ken-kaigo-kaigi/1.png",
+"images/x/ken-kaigo-kaigi/2.png",
+"images/x/ken-kaigo-kaigi/3.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ken-sogo-keikaku",
+"date": "2026-11-21",
+"t": "新潟県 国際交流概要 留学生と労働力の確保先",
+"area": "新潟県",
+"topics": [
+"人口・在留資格",
+"働く人・介護"
+],
+"img": [
+"images/x/ken-sogo-keikaku/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ken-shisso",
+"date": "2026-12-01",
+"t": "新潟県の技能実習生の失踪（8年で615人）",
+"area": "新潟県",
+"topics": [
+"働く人・介護",
+"人口・在留資格"
+],
+"img": [
+"images/x/ken-shisso/1.png",
+"images/x/ken-shisso/2.png",
+"images/x/ken-shisso/3.png",
+"images/x/ken-shisso/4.png",
+"images/x/ken-shisso/5.png"
+],
+"note": "2枚目からは入管庁の表の全体（証拠）です。",
+"x": ""
+},
+{
+"id": "ken-ryushutsu",
+"date": "2026-12-02",
+"t": "技能実習から特定技能への移行で45.5％が県外へ",
+"area": "新潟県",
+"topics": [
+"働く人・介護",
+"人口・在留資格"
+],
+"img": [
+"images/x/ken-ryushutsu/1.png",
+"images/x/ken-ryushutsu/2.png",
+"images/x/ken-ryushutsu/3.png"
+],
+"note": "2枚目からは入管庁の原本の表（証拠）です。",
+"x": ""
+},
+{
+"id": "tb-senkyo",
+"date": "2026-10-23",
+"t": "燕市議選 前回と今回",
+"area": "燕市",
+"topics": [
+"議会・選挙"
+],
+"img": [
+"images/x/tb-senkyo/1.png",
+"images/x/tb-senkyo/2.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "tb-pt",
+"date": "2026-10-14",
+"t": "燕市 外国人材のプロジェクトチームと稲村議員",
+"area": "燕市",
+"topics": [
+"働く人・介護"
+],
+"img": [],
+"note": "画像は文字の形を直してから載せます",
+"x": ""
+},
+{
+"id": "jo-remake",
+"date": "2026-10-23",
+"t": "上越市 3月投稿のリメイク",
+"area": "上越市",
+"topics": [
+"働く人・介護",
+"お金・補助金"
+],
+"img": [
+"images/x/jo-remake/1.png",
+"images/x/jo-remake/2.png",
+"images/x/jo-remake/3.png",
+"images/x/jo-remake/4.png",
+"images/x/jo-remake/5.png"
+],
+"note": "1枚目と3枚目は、投稿した版の記録がないため一番新しい版を載せています。",
+"x": ""
+},
+{
+"id": "ng-kokusaika",
+"date": "2026-10-23",
+"t": "新潟市 国際課長の答弁",
+"area": "新潟市",
+"topics": [
+"人口・在留資格"
+],
+"img": [
+"images/x/ng-kokusaika/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "it-nouchi",
+"date": "2026-10-23",
+"t": "糸魚川市 外国籍の人の農地取得の申請を農業委員会が審議",
+"area": "糸魚川市",
+"topics": [
+"土地・水源"
+],
+"img": [
+"images/x/it-nouchi/1.png",
+"images/x/it-nouchi/2.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "se-mosque",
+"date": "2026-10-23",
+"t": "聖籠町 新潟東港のモスク（年表）",
+"area": "聖籠町",
+"topics": [
+"宗教・モスク・墓地"
+],
+"img": [
+"images/x/se-mosque/1.png",
+"images/x/se-mosque/2.png"
+],
+"note": "投稿した版の記録がないため、2枚に分けた版を載せています。",
+"x": ""
+},
+{
+"id": "sj-kaigo",
+"date": "2026-11-12",
+"t": "三条市 介護人材確保対策検討会",
+"area": "三条市",
+"topics": [
+"働く人・介護"
+],
+"img": [
+"images/x/sj-kaigo/1.png",
+"images/x/sj-kaigo/2.png",
+"images/x/sj-kaigo/3.png",
+"images/x/sj-kaigo/4.png",
+"images/x/sj-kaigo/5.png"
+],
+"note": "5枚目は予算書の該当ページ（証拠）です。",
+"x": ""
+},
+{
+"id": "sj-hojokin",
+"date": "2026-10-24",
+"t": "三条市 外国人雇用の補助金",
+"area": "三条市",
+"topics": [
+"働く人・介護",
+"お金・補助金"
+],
+"img": [
+"images/x/sj-hojokin/1.png",
+"images/x/sj-hojokin/2.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "yz-norita-1",
+"date": "2026-11-02",
+"t": "湯沢町 ノリタ跡地 その1",
+"area": "湯沢町",
+"topics": [
+"土地・水源"
+],
+"img": [
+"images/x/yz-norita-1/1.png",
+"images/x/yz-norita-1/2.png",
+"images/x/yz-norita-1/3.png",
+"images/x/yz-norita-1/4.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "yz-norita-2",
+"date": "2026-11-02",
+"t": "湯沢町 ノリタ跡地 その2（並木議員と町長）",
+"area": "湯沢町",
+"topics": [
+"土地・水源"
+],
+"img": [
+"images/x/yz-norita-2/1.png",
+"images/x/yz-norita-2/2.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "mu-giin-ichiran",
+"date": "2026-11-19",
+"t": "南魚沼市議会 議員の発言一覧",
+"area": "南魚沼市",
+"topics": [
+"議員ひとりずつ"
+],
+"img": [
+"images/x/mu-giin-ichiran/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ng-sogokeikaku",
+"date": "2026-12-03",
+"t": "長岡市総合計画 外国人についての方針",
+"area": "長岡市",
+"topics": [
+"人口・在留資格",
+"働く人・介護"
+],
+"img": [
+"images/x/ng-sogokeikaku/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ng-jica-1",
+"date": "2026-12-04",
+"t": "長岡市とJICA① 外国人材の仕組みにもJICA",
+"area": "長岡市",
+"topics": [
+"働く人・介護"
+],
+"img": [
+"images/x/ng-jica-1/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ng-jica-2",
+"date": "2026-12-04",
+"t": "長岡市とJICA② モンゴル高専生事業とホームタウン騒ぎ",
+"area": "長岡市",
+"topics": [
+"働く人・介護",
+"学校・子ども"
+],
+"img": [
+"images/x/ng-jica-2/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ng-kyogikai",
+"date": "2026-12-08",
+"t": "長岡市 外国人材の協議会",
+"area": "長岡市",
+"topics": [
+"働く人・介護"
+],
+"img": [
+"images/x/ng-kyogikai/1.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ng-kyrgyz",
+"date": "2026-12-08",
+"t": "長岡市 キルギスの「日本学院」と視察",
+"area": "長岡市",
+"topics": [
+"働く人・介護",
+"お金・補助金"
+],
+"img": [
+"images/x/ng-kyrgyz/1.png",
+"images/x/ng-kyrgyz/2.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "kg-mito",
+"date": "2026-10-25",
+"t": "茨城県水戸市 外国人の滞納と給付金",
+"area": "県外",
+"topics": [
+"お金・補助金"
+],
+"img": [
+"images/x/kg-mito/1.png",
+"images/x/kg-mito/2.png",
+"images/x/kg-mito/3.png",
+"images/x/kg-mito/4.png"
+],
+"note": "",
+"x": ""
+},
+{
+"id": "ken-chukan",
+"date": "2026-10-22",
+"t": "新潟県 中国・韓国の在留資格",
+"area": "新潟県",
+"topics": [
+"人口・在留資格"
+],
+"img": [],
+"note": "画像は文字の形を直してから載せます",
+"x": ""
 }
 ]
