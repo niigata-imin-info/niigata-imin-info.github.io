@@ -180,7 +180,8 @@
 "images/x/ken-kaigo-yosan/3.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "ken-india-chian",
@@ -196,7 +197,8 @@
 "images/x/ken-india-chian/3.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "ken-kaigo-shien",
@@ -211,7 +213,8 @@
 "images/x/ken-kaigo-shien/1.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "ken-kaigo-yosan2",
@@ -227,7 +230,8 @@
 "images/x/ken-kaigo-yosan2/2.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "ken-kaigo-kaigi",
@@ -309,7 +313,8 @@
 "images/x/tb-senkyo/2.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "tb-pt",
@@ -321,7 +326,8 @@
 ],
 "img": [],
 "note": "画像は文字の形を直してから載せます",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "jo-remake",
@@ -340,7 +346,8 @@
 "images/x/jo-remake/5.png"
 ],
 "note": "1枚目と3枚目は、投稿した版の記録がないため一番新しい版を載せています。",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "ng-kokusaika",
@@ -354,7 +361,8 @@
 "images/x/ng-kokusaika/1.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "it-nouchi",
@@ -369,7 +377,8 @@
 "images/x/it-nouchi/2.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "se-mosque",
@@ -384,7 +393,8 @@
 "images/x/se-mosque/2.png"
 ],
 "note": "投稿した版の記録がないため、2枚に分けた版を載せています。",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "sj-kaigo",
@@ -402,7 +412,8 @@
 "images/x/sj-kaigo/5.png"
 ],
 "note": "5枚目は予算書の該当ページ（証拠）です。",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "sj-hojokin",
@@ -418,7 +429,8 @@
 "images/x/sj-hojokin/2.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "yz-norita-1",
@@ -435,7 +447,8 @@
 "images/x/yz-norita-1/4.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "yz-norita-2",
@@ -450,7 +463,8 @@
 "images/x/yz-norita-2/2.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "mu-giin-ichiran",
@@ -555,7 +569,8 @@
 "images/x/kg-mito/4.png"
 ],
 "note": "",
-"x": ""
+"x": "",
+"hide": true
 },
 {
 "id": "ken-chukan",
@@ -567,6 +582,7 @@
 ],
 "img": [],
 "note": "画像は文字の形を直してから載せます",
-"x": ""
+"x": "",
+"hide": true
 }
 ]
